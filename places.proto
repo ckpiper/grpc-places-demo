@@ -1,0 +1,57 @@
+syntax = "proto3";
+
+package places;
+
+//The data: one place
+message Place {
+  string id = 1;
+  string name = 2;
+  string category = 3;
+  double lat = 4;
+  double lon = 5;
+}
+
+// GetPlace: request and response
+message GetPlaceRequest {
+  string id = 1;
+}
+
+message GetPlaceResponse {
+  Place place = 1;
+}
+
+// ListPlace: request and response
+message ListPlacesRequest {
+  string category = 1;
+}
+
+message ListPlacesResponse {
+  repeated Place places = 1;
+}
+
+// UploadPlaces: client streams places in, gets one summary back
+message UploadPlacesRequest {
+  Place place = 1;
+}
+
+message UploadPlacesResponse {
+  int32 uploaded_count = 1;
+  int32 rejected_count = 2;
+}
+
+// StreamPlaces: one request, server streams places back
+message StreamPlacesRequest {
+  string category = 1;
+}
+
+message StreamPlacesResponse {
+  Place place = 1;
+}
+
+// The service: the contract both client and server agree on
+service PlaceService {
+  rpc GetPlace(GetPlaceRequest) returns (GetPlaceResponse);
+  rpc ListPlaces(ListPlacesRequest) returns (ListPlacesResponse);
+  rpc UploadPlaces(stream UploadPlacesRequest) returns (UploadPlacesResponse);
+  rpc StreamPlaces(StreamPlacesRequest) returns (stream StreamPlacesResponse);
+}

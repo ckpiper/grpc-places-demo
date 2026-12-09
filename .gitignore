@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.pyc
+
+# Generated from places.proto (see README: "Generate the code")
+places_pb2.py
+places_pb2_grpc.py
+places_pb2.pyi
